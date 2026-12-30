@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>کدآرا — Code-Ara Landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#8b00f0}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 24px;display:flex;flex-direction:column;gap:30px}
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,var(--gf,0)),rgba(255,255,255,calc(var(--gf,0)*.45)));backdrop-filter:blur(var(--gb,12px)) saturate(var(--gs,1.25));-webkit-backdrop-filter:blur(var(--gb,12px)) saturate(var(--gs,1.25));border-radius:var(--gr,28px);box-shadow:inset 0 0 0 1px rgba(255,255,255,var(--gbd,.45)),inset 0 1px 1px rgba(255,255,255,var(--gin,.5)),inset 0 0 var(--gez,10px) rgba(255,255,255,var(--gin,.5)),0 10px 30px rgba(60,40,110,var(--gsh,.08))}
+.glass:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:var(--gbw,1px);pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,var(--gh,.95)),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,calc(var(--gh,.95)*.7)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.gp label{display:block;margin:7px 0}.gp input{width:100%;accent-color:#8f6fdc;margin:2px 0 0}.gp button{border:0;border-radius:16px;padding:6px 12px;background:#f1eefb;color:#4a3f78;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}
+.head{max-width:680px;padding:36px 40px;display:flex;flex-direction:column;gap:18px}
+.head h2{font-size:52px;font-weight:800}
+p{line-height:2;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{padding:28px 30px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.card h3{font-size:18px}
+.ic{width:56px;height:56px;border-radius:14px;background:rgba(110,110,125,.3);display:flex;align-items:center;justify-content:center;font:700 22px 'JetBrains Mono',monospace}
+.num{font-size:52px;font-weight:800;line-height:1.2}
+.grad{display:inline-block;background:linear-gradient(to left,#e8009a,#9b00e0 40%,#5b4bff 70%,#22b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 30px;border-radius:40px;background:#fff;font-weight:700;font-size:14px;filter:drop-shadow(-3px 1px 5px #e98cf5) drop-shadow(3px 1px 5px #9cc4ff)}
+.cloud:before,.cloud:after{content:'';position:absolute;z-index:-1;background:#fff;border-radius:50%;width:38px;height:38px;top:-9px;left:20%}
+.cloud:after{width:30px;height:30px;left:auto;right:16%;top:auto;bottom:-7px}
+.white{filter:drop-shadow(0 3px 7px #c9c6d6)}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;position:relative}
+.dot{width:58px;height:58px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.lb{position:absolute;left:0;top:0;direction:ltr;display:flex;gap:6px;align-items:center;padding:5px 14px;border-radius:30px;background:rgba(245,245,250,.65);border:1px solid #fff;font:800 14px Vazirmatn,sans-serif;white-space:nowrap}
+.lb i{width:15px;height:15px;border-radius:4px}
+.pill{font:700 16px 'JetBrains Mono',Vazirmatn,monospace}
+@keyframes run{from{right:10%}to{right:88%}}
+@media (max-width:700px){.links{display:none!important}.head h2{font-size:34px}}
+</style>
+</helmet>
+<div dir="rtl" style="{{ gv }};position:relative;height:100vh;overflow:hidden;background:#f6f7fb;color:#08080c;font-family:Vazirmatn,sans-serif">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0"><defs><pattern id="pcb" width="460" height="380" patternUnits="userSpaceOnUse"><path d="M20 0V150H130M0 250H90V330M460 60H380V190M250 0V40H330M300 380V300H420" fill="none" stroke="#dbd8ec" stroke-width="2"></path><g fill="none" stroke="#d5d0ea" stroke-width="2"><circle cx="137" cy="150" r="7"></circle><circle cx="90" cy="337" r="7"></circle><circle cx="380" cy="197" r="7"></circle><circle cx="337" cy="40" r="7"></circle></g></pattern></defs><rect width="100%" height="100%" fill="url(#pcb)"></rect></svg>
+<div style="position:absolute;inset:0"><dc-import name="Circuit" site="{{ yes }}" progress="{{ progress }}" hint-size="100%,100%"></dc-import></div>
+
+<div ref="{{ sc }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth">
+<nav class="glass" style="position:sticky;top:14px;z-index:5;max-width:1140px;margin:14px auto -80px;border-radius:40px;height:64px;display:flex;align-items:center;gap:30px;padding:0 24px">
+<a href="#top" style="display:flex;gap:8px;align-items:center;margin-left:auto"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 2v24M18 2v24M2 10h24M2 18h24" stroke="#8fdcec" stroke-width="1.6"></path><rect x="6" y="6" width="16" height="16" rx="3" fill="#fff"></rect><rect x="10" y="10" width="8" height="8" rx="2" fill="#08080c"></rect></svg><b class="grad" style="font-size:22px">کدآرا</b></a>
+<div class="links" style="display:flex;gap:30px;font-weight:700;font-size:14px"><a href="#services">خدمات</a><a href="#why">چرا هوش مصنوعی</a><a href="#process">فرایند</a></div>
+<a class="cloud" href="#contact">شروع پروژه</a>
+</nav>
+
+<section id="top" style="height:100vh;min-height:600px;display:flex;align-items:center">
+<div style="width:100%;max-width:1360px;margin:40px auto 0;padding:0 40px">
+<div class="glass" style="max-width:560px;padding:20px 24px 34px;display:flex;flex-direction:column;gap:22px">
+<h1 style="font-size:60px;line-height:1.25;font-weight:800">آینده‌ی وب را<br><span class="grad">{{ word }}</span><br>می‌آراییم.</h1>
+<p style="font-size:17px">کدآرا یک استودیوی توسعه وب است که طراحی و کدنویسی را با هوش مصنوعی هم‌نشین کرده — تحویل سریع‌تر، کد تمیزتر، تجربه‌ای که می‌درخشد.</p>
+<div style="display:flex;gap:26px;flex-wrap:wrap;padding-top:8px"><a class="cloud" href="#contact">شروع پروژه</a><a class="cloud white" href="#why">چرا هوش مصنوعی؟</a></div>
+</div></div>
+</section>
+
+<section id="services" class="wrap">
+<div class="glass head"><h2>چه می‌سازیم</h2><p>هر چیزی که در مرورگر زندگی می‌کند — طراحی‌شده با دقت یک استودیو، ساخته‌شده با سرعت هوش مصنوعی.</p></div>
+<div class="grid">
+<article class="glass card"><div class="ic" style="color:#10d5ee">&lt;&gt;</div><h3>وب‌سایت شرکتی</h3><p>هویت برند شما با طراحی اختصاصی، سرعت برق‌آسا و سئویی که گوگل هم دوستش دارد.</p></article>
+<article class="glass card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8009a" stroke-width="2.4" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"></path></svg></div><h3>فروشگاه آنلاین</h3><p>تجربه خرید روان از ویترین تا پرداخت؛ طراحی‌شده برای فروش، آماده برای مقیاس.</p></article>
+<article class="glass card"><div class="ic" style="color:#8b00f0">{ }</div><h3>وب‌اپلیکیشن سفارشی</h3><p>داشبورد، سامانه داخلی، ابزار SaaS — هر ایده‌ای که به مرورگر برسد، می‌سازیم.</p></article>
+<article class="glass card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10d5ee" stroke-width="2.4" aria-hidden="true"><path d="M4 4l6 17 3-8 8-3z"></path></svg></div><h3>رابط و تجربه کاربری</h3><p>طراحی محصول از وایرفریم تا سیستم دیزاین — زیبا، قابل استفاده، آماده توسعه.</p></article>
+</div>
+</section>
+
+<svg viewBox="0 0 1440 360" width="100%" aria-hidden="true" style="display:block;direction:ltr;overflow:visible">
+<defs><linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop stop-color="#ec009c"></stop><stop offset=".5" stop-color="#8b00f0"></stop><stop offset="1" stop-color="#12e4fa"></stop></linearGradient></defs>
+<g fill="none" stroke-linecap="round"><g stroke="url(#neon)" stroke-width="16" style="filter:drop-shadow(0 0 9px #b54cff)"><path d="M200 30V150Q200 180 240 188L1180 370"></path><path d="M1325 30V110Q1325 140 1285 148L320 370"></path></g><g stroke="#fff" stroke-opacity=".45" stroke-width="5"><path d="M200 30V150Q200 180 240 188L1180 370"></path><path d="M1325 30V110Q1325 140 1285 148L320 370"></path></g><g stroke="#12e4fa" stroke-width="6" fill="#fff"><circle cx="200" cy="30" r="10"></circle><circle cx="1325" cy="30" r="10"></circle></g></g>
+<g class="pill" text-anchor="middle"><g fill="#12e4fa"><rect x="166" y="100" width="68" height="34" rx="17"></rect><rect x="518" y="227" width="104" height="38" rx="19"></rect><rect x="1030" y="325" width="70" height="34" rx="17"></rect></g><g fill="#ec009c"><rect x="1280" y="64" width="100" height="34" rx="17"></rect><rect x="788" y="235" width="104" height="38" rx="19"></rect><rect x="385" y="325" width="100" height="34" rx="17"></rect></g><g fill="#08080c" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="200" y="123">Git</text><text x="570" y="252">Docker</text><text x="1065" y="348">Vue</text><text x="1330" y="87">Tailwind</text><text x="840" y="260">Node.js</text><text x="435" y="348">Python</text></g></g>
+<g transform="translate(1100 180)"><g fill="#fdfdff" style="filter:drop-shadow(0 6px 8px #bbb6d0)"><ellipse cx="0" cy="90" rx="44" ry="52"></ellipse><circle r="38"></circle><circle cx="-56" cy="84" r="12"></circle><circle cx="56" cy="84" r="12"></circle></g><path d="M0-38v-20" stroke="#e7b8f5" stroke-width="5"></path><rect x="-32" y="-16" width="50" height="32" rx="14" fill="#14182a"></rect><g stroke="#5ee8fa" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-20-4h1M2-4h1M-17 5q10 8 18 0"></path></g><path d="M0 62l23 13v27L0 115l-23-13V75z M0 78a11 11 0 100 22 11 11 0 100-22" fill="none" stroke="#666" stroke-width="3"></path></g>
+</svg>
+
+<section id="why" class="wrap">
+<div class="glass head"><h2>هم‌تیمیِ جدیدِ صنعت نرم‌افزار</h2><p>کدنویسی در دو سال گذشته بیش از دو دهه‌ی قبلش تغییر کرده است. ابزارهای هوش مصنوعی حالا در قلب گردش‌کار تیم‌های حرفه‌ای نشسته‌اند — و ما از روز اول همین‌طور می‌سازیم.</p></div>
+<div class="grid">
+<div class="glass card"><div class="num" style="color:#12e4fa">۵۵٪</div><h3>سریع‌تر تا تحویل</h3><p>پژوهش‌ها نشان می‌دهد توسعه‌دهنده‌ها با دستیار هوش مصنوعی تا ۵۵٪ سریع‌تر به نتیجه می‌رسند.</p></div>
+<div class="glass card"><div class="num" style="color:#e8009a">۸۴٪</div><h3>از توسعه‌دهنده‌ها</h3><p>اکثریت قاطع صنعت، ابزارهای هوش مصنوعی را وارد کار روزمره کرده‌اند یا در حال ورودند.</p></div>
+<div class="glass card"><div class="num" style="color:#8b00f0">۳×</div><h3>چرخه‌ی کوتاه‌تر</h3><p>از ایده تا نمونه‌ی قابل کلیک در چند روز، نه چند ماه؛ بازخورد زودتر، ریسک کمتر.</p></div>
+<div class="glass card"><div class="num" style="color:#a93fb5">۱۰۰٪</div><h3>بازبینی انسانی</h3><p>هر خط کد پیش از تحویل از بازبینی مهندس‌های ما می‌گذرد؛ هوش مصنوعی شتاب می‌دهد، انسان امضا می‌کند.</p></div>
+</div>
+<div class="glass" style="padding:64px 24px;text-align:center;font-size:36px;font-weight:800;line-height:1.9">هوش مصنوعی جای خلاقیت را نمی‌گیرد؛<br><span class="grad">سرعتِ رسیدن به آن</span> را چند برابر می‌کند.</div>
+</section>
+
+<section id="process" class="wrap">
+<div class="glass head"><h2>از ایده تا آنلاین، روی یک مدار</h2></div>
+<div style="position:relative">
+<div aria-hidden="true" style="position:absolute;top:28px;left:10%;right:10%;border-top:2px dashed #7fdcf0"></div><div aria-hidden="true" style="position:absolute;top:22px;width:14px;height:14px;border-radius:50%;background:linear-gradient(45deg,#e8009a,#12e4fa);animation:run 4s linear infinite"></div>
+<div class="grid">
+<div class="step"><div class="dot" style="background:linear-gradient(225deg,#12d5fa,#8b00f0)">۰۱</div><h3>کشف و گفت‌وگو</h3><p>هدف، مخاطب و معیار موفقیت را با هم روشن می‌کنیم.</p></div>
+<div class="step"><div class="dot" style="background:#8b00f0">۰۲</div><h3>طراحی و نمونه‌ی اولیه</h3><p>در چند روز نمونه‌ی قابل کلیک می‌بینید، نه چند هفته.</p></div>
+<div class="step"><div class="dot" style="background:linear-gradient(225deg,#8b00f0,#e8009a)">۰۳</div><h3>توسعه با همراهی هوش مصنوعی</h3><p>کدِ تولیدشده با تست خودکار و بازبینی انسانی جلو می‌رود.</p></div>
+<div class="step"><div class="dot" style="background:#ec009c">۰۴</div><h3>تحویل، پایش، پشتیبانی</h3><p>آنلاین می‌شویم و کنارتان می‌مانیم — چیزی خراب شود، سریع تعمیرش می‌کنیم.</p></div>
+</div></div>
+</section>
+
+<svg viewBox="0 0 1440 320" width="100%" aria-hidden="true" style="display:block;direction:ltr;overflow:visible">
+<g fill="none" stroke-linecap="round"><path d="M120 300V280Q120 250 160 243L1290 70Q1330 62 1330 30" stroke="url(#neon)" stroke-width="16" style="filter:drop-shadow(0 0 9px #b54cff)"></path><path d="M120 300V280Q120 250 160 243L1290 70Q1330 62 1330 30" stroke="#fff" stroke-opacity=".45" stroke-width="5"></path><g stroke="#12e4fa" stroke-width="6" fill="#fff"><circle cx="1330" cy="30" r="10"></circle><circle cx="120" cy="300" r="10"></circle></g></g>
+<g class="pill" text-anchor="middle"><g fill="#ec009c"><rect x="272" y="204" width="124" height="38" rx="19"></rect><rect x="752" y="130" width="80" height="38" rx="19"></rect><rect x="1166" y="66" width="90" height="38" rx="19"></rect></g><g fill="#08080c" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="334" y="229">TypeScript</text><text x="792" y="155">کدآرا</text><text x="1211" y="91">Python</text></g></g>
+</svg>
+
+<section id="contact" style="max-width:1030px;margin:0 auto;padding:30px 24px 110px">
+<div class="glass" style="padding:56px 24px 90px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
+<h2 style="font-size:52px;font-weight:800">پروژه‌تان را روشن کنید</h2>
+<p style="max-width:430px;font-size:16px">از یک ایده‌ی خام تا محصول آنلاین — اولین گفت‌وگو رایگان است و همیشه با یک نمونه‌ی قابل لمس برمی‌گردیم.</p>
+<div style="display:flex;gap:34px;align-items:center;flex-wrap:wrap;justify-content:center"><a class="cloud" href="mailto:hello@code-ara.dev" style="min-height:52px;font-size:16px;padding:0 38px">شروع گفت‌وگو</a><a class="pill" dir="ltr" href="mailto:hello@code-ara.dev" style="font-size:14px;color:#00798c">hello@code-ara.dev</a></div>
+<code dir="ltr" class="pill" style="font-size:14px;padding:14px 26px;border-radius:14px;background:rgba(110,110,125,.28);border:1px solid #fff">$ npx create-codara@latest</code>
+</div>
+</section>
+
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:30px 56px;border-top:1px solid #dddbe8;background:rgba(246,247,251,.6);font-size:13px">
+<div><b class="grad" style="font-size:18px">کدآرا</b> © ۱۴۰۵ — طراحی و توسعه با هوش مصنوعی و وسواس انسانی</div>
+<div style="display:flex;gap:24px"><a href="#services">خدمات</a><a href="#why">چرا هوش مصنوعی</a><a href="#contact">تماس</a></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px">چیزی خراب شد؟ رباتِ ما سریع تعمیرش می‌کند.</div>
+</footer>
+</div>
+<div class="gp" dir="ltr" style="position:absolute;left:16px;bottom:16px;z-index:30;width:272px;max-height:72%;overflow-y:auto;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 10px 34px rgba(60,40,110,.2);padding:12px 14px;font:500 11.5px 'JetBrains Mono',monospace;color:#4a3f78">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#2b2545;font-size:12.5px">Glass frames</b><button onClick="{{ gtoggle }}">{{ gopen }}</button></div>
+<div style="display:{{ gbody }}">
+<sc-for list="{{ grows }}" as="r" hint-placeholder-count="4"><label><span style="display:flex;justify-content:space-between"><span>{{ r.label }}</span><b>{{ r.vs }}</b></span><input type="range" min="{{ r.min }}" max="{{ r.max }}" step="{{ r.step }}" value="{{ r.v }}" onInput="{{ r.set }}"></label></sc-for>
+<div style="margin-top:12px"><button onClick="{{ greset }}">Reset</button></div>
+<div style="margin-top:10px;font-weight:800;color:#8f6fdc">YOUR VALUES (send me these)</div>
+<textarea readonly="" rows="3" value="{{ gjson }}" style="width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #ddd6f3;font:500 10px 'JetBrains Mono',monospace;color:#4a3f78;padding:6px"></textarea>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  GD = { gb: 14, gs: 1.25, gf: 0, gbd: .45, gh: 1, gbw: 1.25, gin: .5, gsh: 0, gr: 24, gez: 10 };
+  state = { i: 0, g: { ...this.GD }, gop: true };
+  GR = [['gb', 'Frost (blur px)', 0, 40, .5], ['gs', 'Color saturation', .8, 2, .05], ['gf', 'White fill', 0, .4, .01], ['gbd', 'Border brightness', 0, 1, .05], ['gh', 'Edge reflection', 0, 1, .05], ['gbw', 'Border width (px)', .5, 3, .25], ['gin', 'Inner glow', 0, 1, .05], ['gsh', 'Outer shadow', 0, .4, .01], ['gr', 'Corner radius', 8, 48, 1], ['gez', 'Edge size (px)', 0, 40, 1]];
+  setG(k, v) { this.setState((s) => ({ g: { ...s.g, [k]: v } })); }
+  greset = () => this.setState({ g: { ...this.GD } });
+  gtoggle = () => this.setState((s) => ({ gop: !s.gop }));
+  setSc = (e) => { if (e) this.scroller = e; };
+  progress = () => { const s = this.scroller; return s ? s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight) : 0; };
+  renderVals() {
+    const w = ['با سرعت بیشتر', 'با کد تمیز', 'با هوش مصنوعی', 'با طراحی دقیق'];
+    const g = this.state.g;
+    return { word: w[this.state.i % 4], sc: this.setSc, progress: this.progress, yes: true,
+      gv: '--gb:' + g.gb + 'px;--gs:' + g.gs + ';--gf:' + g.gf + ';--gbd:' + g.gbd + ';--gh:' + g.gh + ';--gbw:' + g.gbw + 'px;--gin:' + g.gin + ';--gsh:' + g.gsh + ';--gr:' + g.gr + 'px;--gez:' + g.gez + 'px',
+      grows: this.GR.map((q) => ({ label: q[1], min: q[2], max: q[3], step: q[4], v: g[q[0]], vs: String(g[q[0]]), set: (e) => this.setG(q[0], +e.target.value) })),
+      greset: this.greset, gtoggle: this.gtoggle, gopen: this.state.gop ? 'hide' : 'show', gbody: this.state.gop ? 'block' : 'none', gjson: JSON.stringify(g) };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.setState((s) => ({ i: s.i + 1 })), 2600); }
+  componentWillUnmount() { clearInterval(this.timer); }
+}
+</script>
+</body>
+</html>

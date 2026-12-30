@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Circuit Lab (standalone viewer)</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@700;800&display=swap" rel="stylesheet"><style>
+body{margin:0}
+.cl{position:absolute;left:0;top:0;direction:ltr;display:flex;align-items:center;gap:.45em;padding:.38em .95em .38em .55em;border-radius:99px;font-family:Vazirmatn,'JetBrains Mono',sans-serif;font-weight:800;color:#120c2a;white-space:nowrap;background:linear-gradient(135deg,rgba(255,255,255,var(--pf,0)),rgba(255,255,255,calc(var(--pf,0)*.45)));backdrop-filter:blur(var(--pb,6px)) saturate(1.3);-webkit-backdrop-filter:blur(var(--pb,6px)) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,var(--pbd,.4)),inset 0 1px 1px rgba(255,255,255,.5),0 8px 24px rgba(60,40,110,.1)}.cl:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,var(--ph,.9)),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,calc(var(--ph,.9)*.7)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.lg{width:1.4em;height:1.4em}.bar{pointer-events:auto}.pn label{display:block;margin:7px 0}.pn input{width:100%;accent-color:#8f6fdc;margin:2px 0 0}.pn button{border:0;border-radius:16px;padding:6px 12px;background:#f1eefb;color:#4a3f78;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 14px;border-radius:30px;background:rgba(255,255,255,.88);box-shadow:0 6px 24px rgba(60,40,110,.1)}
+.bar button{border:0;border-radius:20px;padding:8px 14px;background:#f1eefb;color:#4a3f78;font:700 12px 'JetBrains Mono',monospace;cursor:pointer}
+.bar button[data-on="true"]{background:#8f6fdc;color:#fff}
+
+html,body{margin:0;height:100%;background:#f8f8fd;font-family:Vazirmatn,sans-serif}#root{position:relative;width:100vw;height:100vh;overflow:hidden;outline:none}
+#cv,#lb{position:absolute;inset:0;width:100%;height:100%}#cv{touch-action:none;cursor:grab}#lb{overflow:hidden;pointer-events:none}
+#ui{position:absolute;top:12px;right:12px;width:290px;max-height:calc(100% - 24px);overflow-y:auto;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(60,40,110,.2);font:500 11.5px 'JetBrains Mono',monospace;color:#4a3f78}
+#ui h4{margin:14px 0 4px;color:#8f6fdc;text-transform:uppercase;letter-spacing:.08em}#ui label{display:block;margin:6px 0}#ui input{width:100%;accent-color:#8f6fdc}
+#bar{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:60%}#bar button,#ui button{border:0;border-radius:16px;padding:7px 12px;background:#f1eefb;color:#4a3f78;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;font:500 10px 'JetBrains Mono',monospace}</style></head>
+<body><div id="root" tabindex="0"><canvas id="cv"></canvas><div id="lb" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="i0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#111"></circle><path d="M8 7v10M8 7l8 10M16 7v6" stroke="#fff" stroke-width="1.8" fill="none"></path></symbol><symbol id="i1" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#3178c6"></rect><path d="M6 11h7M9.5 11v8M18 12c-1-1.4-4-1.4-4 .5s4 1.4 4 3.2-3 2.2-4.2.8" stroke="#fff" stroke-width="1.7" fill="none"></path></symbol><symbol id="i2" viewBox="0 0 24 24"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" fill="none" stroke="#8b3cf0" stroke-width="2.2"></path><circle cx="12" cy="12" r="3" fill="none" stroke="#e8209c" stroke-width="2"></circle></symbol><symbol id="i3" viewBox="0 0 24 24"><g fill="none" stroke="#22b8d8" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10" ry="4"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse></g><circle cx="12" cy="12" r="1.8" fill="#22b8d8"></circle></symbol><symbol id="i4" viewBox="0 0 24 24"><path d="M2 3h5l5 9 5-9h5L12 21z" fill="#41b883"></path><path d="M7 3h3.5L12 6l1.5-3H17l-5 9z" fill="#35495e"></path></symbol><symbol id="i5" viewBox="0 0 24 24"><path d="M3 2h18l-1.6 17L12 22l-7.4-3z" fill="#2965f1"></path><path d="M8 8h8l-.3 3H8.2l.2 3h6.9l-.3 3-3 1-3-1" stroke="#fff" stroke-width="1.4" fill="none"></path></symbol><symbol id="i6" viewBox="0 0 24 24"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" fill="none" stroke="#e10098" stroke-width="1.4"></path><g fill="#e10098"><circle cx="12" cy="2.5" r="2"></circle><circle cx="20.5" cy="7" r="2"></circle><circle cx="20.5" cy="17" r="2"></circle><circle cx="12" cy="21.5" r="2"></circle><circle cx="3.5" cy="17" r="2"></circle><circle cx="3.5" cy="7" r="2"></circle></g></symbol><symbol id="i7" viewBox="0 0 24 24"><path d="M12 1.5l10.5 10.5L12 22.5 1.5 12z" fill="#f05133"></path><g fill="#fff"><circle cx="9" cy="9" r="1.8"></circle><circle cx="9" cy="16" r="1.8"></circle><circle cx="15.5" cy="12.5" r="1.8"></circle></g><path d="M9 9v7M9 11c3 0 5 .5 6.5 1.5" stroke="#fff" stroke-width="1.4" fill="none"></path></symbol><symbol id="i8" viewBox="0 0 24 24"><path d="M2 12h20c0 5-4 9-10 9S3 17 2 12z" fill="#2496ed"></path><g fill="#2496ed"><rect x="5" y="8" width="3" height="3"></rect><rect x="9" y="8" width="3" height="3"></rect><rect x="13" y="8" width="3" height="3"></rect><rect x="9" y="4.5" width="3" height="3"></rect></g></symbol><symbol id="i9" viewBox="0 0 24 24"><path d="M12 1.5l9 5.2v10.6l-9 5.2-9-5.2V6.7z" fill="#5fa04e"></path><text x="12" y="15.5" font-size="8" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">JS</text></symbol><symbol id="i10" viewBox="0 0 24 24"><path d="M12 2c-4 0-5 1.5-5 3.5V8h5v1H5.5C3 9 2 11 2 13.5S3 18 5.5 18H8v-2.5C8 13.5 9.5 12 11.5 12h4c1.6 0 2.5-1 2.5-2.5v-4C18 3.5 16 2 12 2z" fill="#3776ab"></path><path d="M12 22c4 0 5-1.5 5-3.5V16h-5v-1h6.5c2.5 0 3.5-2 3.5-4.5S21 6 18.5 6H16v2.5C16 10.5 14.5 12 12.5 12h-4C7 12 6 13 6 14.5v4C6 20.5 8 22 12 22z" fill="#ffd43b"></path></symbol><symbol id="i11" viewBox="0 0 24 24"><path d="M12 6c-2.7 0-4.4 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3C13.4 10.8 14.6 12 17 12c2.7 0-4.4-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C15.6 7.2 14.4 6 12 6z" fill="#38bdf8"></path><path d="M7 12c-2.7 0-4.4 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3C8 16.8 9.2 18 11.6 18c2.7 0 4.4-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C10.6 13.2 9.4 12 7 12z" fill="#38bdf8"></path></symbol></defs></svg><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span><span class="cl"><svg class="lg" viewBox="0 0 24 24"><use href="#i0"></use></svg><b></b></span></div><div id="bar"></div><div id="ui"></div></div>
+<script>
+// Minimal stand-in for the Claude Design runtime base class.
+class DCLogic{constructor(){this.props={}}setState(p){const n=typeof p==='function'?p(this.state):p;this.state={...this.state,...n};this.sync&&this.sync()}}
+
+class Component extends DCLogic {
+  DEF = { puff: 1, bump: 1, soft: .16, margin: 1.3, thick: 1, seed: 5, uLevel: .2, uWidth: 2.4, uWall: .9, uSoft: .3, az: 200, el: 74, lit: .915, sh: .11, tint: .5, ao: .35, ct: .2, wr: .16, wb: .19, wl: .95, ws: 1.1, liq: 1, refl: 1, lqk: 12, lqg: .8, bst: .8, btd: 1.1, bry: 1, pb: 6, pf: 0, pbd: .4, ph: .9 };
+  cfg = { ...this.DEF };
+  state = { speed: 0, off: false, open: true, cfg: { ...this.DEF } };
+  ROWS = [['Cloud shape'], ['puff', 'Puff size', .6, 1.6, .05, 1], ['bump', 'Bump height', 0, 2, .05, 1], ['soft', 'Softness (blend)', .05, .45, .01, 1], ['margin', 'Cloud margin', .6, 3.5, .1, 1], ['thick', 'Thickness / belly', 0, 2, .05, 1], ['seed', 'Random seed', 1, 60, 1, 1],
+    ['Under the cables'], ['uLevel', 'Cloud level under wire', -.1, .5, .01, 1], ['uWidth', 'Slope width', .6, 5, .1, 1], ['uWall', 'Rise height', .2, 2.6, .05, 1], ['uSoft', 'Edge softness', .1, .8, .01, 1],
+    ['Lighting'], ['az', 'Light direction', 0, 360, 1], ['el', 'Light height', 10, 89, 1], ['lit', 'Brightness', .85, 1, .005], ['sh', 'Shadow depth', 0, .3, .005], ['tint', 'Lavender shadow', 0, 1, .05], ['ao', 'Crease darkness', 0, 1, .05], ['ct', 'Contact shadow', 0, 1, .05],
+    ['Wires and words'], ['wr', 'Wire thickness', .07, .26, .005], ['wb', 'Swell size', .1, .6, .01], ['wl', 'Swell length', .5, 2.4, .05], ['ws', 'Word speed', 0, 3, .05],
+    ['CPU'], ['liq', 'Liquid speed', 0, 3, .05], ['refl', 'Reflections', 0, 1.6, .05], ['lqk', 'Liquid border sharpness', 4, 30, 1], ['lqg', 'Logo glow', 0, 2, .05], ['bst', 'Burst strength', 0, 2, .05], ['btd', 'Burst fade (s)', .3, 3, .05], ['bry', 'Light rays', 0, 2, .05],
+    ['Glass pills'], ['pb', 'Frost (blur px)', 0, 20, .5], ['pf', 'White fill', 0, .4, .01], ['pbd', 'Border brightness', 0, 1, .05], ['ph', 'Edge reflection', 0, 1, .05]];
+  setCfg(k, v, geo) { this.cfg[k] = v; this.setState({ cfg: { ...this.cfg } }); if (geo) { clearTimeout(this.rb); this.rb = setTimeout(() => this.rebuild && this.rebuild(), 300); } }
+  reset = () => { Object.assign(this.cfg, this.DEF); this.setState({ cfg: { ...this.cfg } }); this.rebuild && this.rebuild(); };
+  toggle = () => this.setState((s) => ({ open: !s.open }));
+  stop = (e) => e.stopPropagation();
+  goal = { yaw: 2.224, pit: .484, dist: 27.47, tx: .71, tz: 3.57 };
+  setCv = (e) => { if (e) this.canvas = e; };
+  setLb = (e) => { if (e) this.lbox = e; };
+  down = (e) => { this.drag = [e.clientX, e.clientY]; e.currentTarget.setPointerCapture(e.pointerId); };
+  up = () => { this.drag = null; };
+  move = (e) => { if (!this.drag) return; const g = this.goal; g.yaw -= (e.clientX - this.drag[0]) * .006; g.pit = Math.max(-.9, Math.min(1.5705, g.pit + (e.clientY - this.drag[1]) * .005)); this.drag = [e.clientX, e.clientY]; };
+  wheel = (e) => { this.goal.dist = Math.max(5, Math.min(60, this.goal.dist * Math.exp(e.deltaY * .001))); };
+  key = (e) => { const d = { w: [0, 1], s: [0, -1], a: [-1, 0], d: [1, 0] }[e.key.toLowerCase()]; if (!d) return; const g = this.goal, s = Math.sin(g.yaw), c = Math.cos(g.yaw); g.tx += (d[0] * c - d[1] * s) * .6; g.tz += (-d[0] * s - d[1] * c) * .6; };
+  act = (e) => {
+    const a = e.currentTarget.dataset.a, speed = ['still', 'spin', 'fast'].indexOf(a);
+    if (speed >= 0) this.setState({ speed });
+    else if (a === 'words') this.setState((s) => ({ off: !s.off }));
+    else Object.assign(this.goal, { low: { pit: .22 }, graze: { pit: .09 }, under: { pit: -.6 }, tq: { yaw: 2.224, pit: .484, dist: 27.47, tx: .71, tz: 3.57 } }[a]);
+  };
+  renderVals() {
+    const s = this.state, lab = !this.props.site;
+    const rows = this.ROWS.map((q) => q.length === 1 ? { label: q[0], dh: 'block', dr: 'none', min: 0, max: 1, step: 1, v: 0, vs: '', set: () => {} } : { label: q[1], dh: 'none', dr: 'block', min: q[2], max: q[3], step: q[4], v: s.cfg[q[0]], vs: String(Math.round(s.cfg[q[0]] * 1000) / 1000), set: (e) => this.setCfg(q[0], +e.target.value, q[5]) });
+    return { cv: this.setCv, lb: this.setLb, down: this.down, move: this.move, up: this.up, wheel: lab ? this.wheel : undefined, key: this.key, act: this.act, lab, rows, stop: this.stop, toggle: this.toggle, reset: this.reset, openLabel: s.open ? 'hide' : 'show', bodyShow: s.open ? 'block' : 'none', json: JSON.stringify(s.cfg), pv: '--pb:' + s.cfg.pb + 'px;--pf:' + s.cfg.pf + ';--pbd:' + s.cfg.pbd + ';--ph:' + s.cfg.ph,
+      a0: s.speed === 0, a1: s.speed === 1, a2: s.speed === 2, off: s.off, words: s.off ? 'hidden' : 'visible',
+      bg: lab ? 'radial-gradient(60% 70% at 0% 0%,#dce1fb,transparent),radial-gradient(40% 70% at 100% 20%,#f6ecf8,transparent),#f8f8fd' : 'transparent' };
+  }
+    componentDidMount() { this.scene(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  scene() {
+    if (!this.canvas) { this.raf = requestAnimationFrame(() => this.scene()); return; }
+    const cv = this.canvas, o = { antialias: true, preserveDrawingBuffer: true };
+    const gl = cv.getContext('webgl2', o) || cv.getContext('webgl', o);
+    if (!gl) return;
+    gl.getExtension('OES_element_index_uint');
+    const P = gl.createProgram();
+    [[gl.VERTEX_SHADER, `attribute vec3 p,n;attribute vec2 aq;uniform mat4 m;uniform vec3 o,s,uB;uniform mediump float k;uniform vec2 w;varying vec3 N,W,L;varying vec2 Q;
+void main(){vec3 P=p*s+o,M=n;Q=aq;if(k>.5&&k<1.5){float a=length(n)-1.;vec3 u=n/(a+1.);float x=(a-w.x)/uB.z;float b=abs(x)<1.?(1.-x*x)*(1.-x*x):0.;float t=sqrt(clamp((w.y-a)/.35,.04,1.));float rx=(uB.x+b*uB.y)*t,ry=(uB.x*.9+b*uB.y*.95)*t;P=p+vec3(u.x*rx,u.y*ry+b*uB.y*.5*t,u.z*rx);M=vec3(u.x/rx,u.y/ry,u.z/rx);}
+N=M;W=P;L=p;gl_Position=m*vec4(P,1.);}`],
+     [gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 uLq;uniform vec3 eye,uL,uLit,uSh,uDeep;uniform float k,uAO,uCT,tm,uRf,uBurst,uRay;uniform sampler2D t;varying vec3 N,W,L;varying vec2 Q;
+vec3 env(vec3 r){float a=smoothstep(.5,.92,r.y);float b=smoothstep(.13,0.,abs(r.x*.8+r.z*.6-.35))*smoothstep(-.3,.4,r.y);float c2=smoothstep(.1,0.,abs(r.x*.8+r.z*.6+.8))*.7;return vec3(mix(.3,.92,smoothstep(-.5,.8,r.y)))+vec3(a*.5+b*1.1+c2)+vec3(.95,.45,.98)*smoothstep(.05,-.5,r.y)*.45;}
+vec3 liqAt(vec2 uv){float T=tm;vec2 cc=vec2(.5),s0=cc+.17*vec2(cos(T*.9),sin(T*.99)),s1=cc+.17*vec2(cos(T*.75+2.1),sin(T*.9+2.1)),s2=cc+.17*vec2(cos(T*.65+4.2),sin(T*.85+4.2));vec2 q=uv+.025*vec2(sin(uv.y*9.+T*.7),cos(uv.x*9.-T*.6));float d0=length(q-s0),d1=length(q-s1),d2=length(q-s2),dm=min(d0,min(d1,d2));float e0=exp(-(d0-dm)*uLq.x),e1=exp(-(d1-dm)*uLq.x),e2=exp(-(d2-dm)*uLq.x);return (vec3(0.,.85,1.)*e0+vec3(.45,.1,1.)*e1+vec3(1.,.1,.8)*e2)/(e0+e1+e2);}
+float beam(vec2 uv){vec2 d=uv-.5;float a=0.,g=1.;for(int i=1;i<=28;i++){vec2 p=d*(1.-float(i)*.017);a+=texture2D(t,p+.5,1.5).r*step(max(abs(p.x),abs(p.y)),.5)*g;g*=.94;}return a/5.;}
+void main(){
+if(k<.5){vec3 n=normalize(N);float dd=dot(n,normalize(uL));vec3 c=mix(uDeep,uSh,smoothstep(-.9,.15,dd));c=mix(c,uLit,smoothstep(.15,.95,dd));c=mix(c,uDeep,(1.-smoothstep(0.,.5,Q.x))*uAO*.6);c=mix(c,uDeep*vec3(.98,.95,1.),(1.-smoothstep(.15,.7,Q.y))*uCT*step(-.6,W.y));gl_FragColor=vec4(c,1.);return;}
+vec3 n=normalize(N),v=normalize(eye-W),l=normalize(uL),c;float sp=max(dot(n,normalize(l+v)),0.),f=dot(n,v);
+if(k<1.5){vec3 r=reflect(-v,n);float ry=r.y;c=mix(vec3(.86,.44,.92),vec3(.93,.6,.97),smoothstep(.45,1.,ry));c=mix(vec3(.07,.03,.16),c,smoothstep(.16,.28,ry));c=mix(vec3(.86,0.,.5),c,smoothstep(-.8,-.55,ry));c=mix(c,vec3(.92,.86,1.),smoothstep(.045,0.,abs(ry-.22))*.85);c+=pow(sp,150.)*.25;}
+else if(k<2.5){vec3 nn=n.y>.7?vec3(0.,1.,0.):n;vec3 r=reflect(-v,nn);c=mix(vec3(.5,.49,.55),env(r)*.4,.35+.35*uRf)+pow(1.-max(dot(nn,v),0.),3.)*vec3(.9,.75,1.)*.5*uRf+pow(max(dot(nn,normalize(l+v)),0.),60.)*.25;if(n.y<.7){c=mix(c,vec3(.976,.73,.937),smoothstep(.25,.75,n.x)*.8);c=mix(c,vec3(1.),smoothstep(.4,.62,n.x)*smoothstep(.4,.62,-n.z));}if(n.y>.7){float dd=max(max(abs(W.x)-1.12,abs(W.z)-1.12),0.);vec2 uw=W.xz/2.04+.5;c=mix(c,liqAt(uw),clamp((beam(uw)*.35*exp(-dd*2.5)+.08*exp(-dd*6.))*step(.001,dd)*uBurst,0.,.55));}}
+else if(k<3.5){vec2 uv=L.xz*.5+.5;float m=texture2D(t,uv).r,hl=texture2D(t,uv,3.5).r;vec3 r=reflect(-v,vec3(0.,1.,0.));float fr=.07+.93*pow(1.-max(v.y,0.),4.);vec3 gl2=vec3(.01)+env(r)*.5*fr*uRf+vec3(smoothstep(.85,1.,dot(r,normalize(vec3(.45,.6,-.65))))*.3*uRf);
+vec3 liq=liqAt(uv);float win=smoothstep(.35,.65,m),bs=uBurst,outside=smoothstep(.13,.19,length(uv-.5)),hb=texture2D(t,uv,5.).r;
+c=gl2*(1.-win*.5)+liq*(win*(1.05)+(1.-win)*hl*uLq.y*.8+win*hl*uLq.y*.3);
+vec3 gw=liq*bs*(beam(uv)*uRay*.42+hb*.3)*mix(.15,1.,outside)*(1.-win*.85);c=1.-(1.-min(c,1.))*(1.-min(gw,1.));}
+else{vec3 nn=n.y>.7?vec3(0.,1.,0.):n;vec3 r=reflect(-v,nn);float fr=.15+.85*pow(1.-max(dot(nn,v),0.),3.);c=vec3(.012)+env(r)*.45*fr*uRf;c+=vec3(1.,.62,.95)*smoothstep(.72,.62,W.y)*max(n.x+.35,0.)*.9;}
+gl_FragColor=vec4(c,1.);}`]].forEach(([type, src]) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(P, sh); });
+    gl.linkProgram(P); gl.useProgram(P); gl.enable(gl.DEPTH_TEST);
+    const U = {}; ['m', 'o', 's', 'eye', 'k', 'w', 'uB', 'uL', 'uLit', 'uSh', 'uDeep', 'uAO', 'uCT', 'tm', 'uRf', 'uLq', 'uBurst', 'uRay'].forEach((x) => U[x] = gl.getUniformLocation(P, x));
+    const ap = gl.getAttribLocation(P, 'p'), an = gl.getAttribLocation(P, 'n');
+    gl.enableVertexAttribArray(ap); gl.enableVertexAttribArray(an);
+    const mesh = (v, ix, q) => { const b = gl.createBuffer(), e = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW); return { b, e, c: ix.length, q }; };
+    const grid = (rows, cols, f) => { const v = [], ix = []; for (let i = 0; i <= rows; i++) for (let j = 0; j <= cols; j++) v.push(...f(i, j)); for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const a = i * (cols + 1) + j, b = a + cols + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); } return mesh(v, ix); };
+
+    const routes = ['2,-1.4 5.9,-1.4 6.1,-5.1 11.6,-5.3', '2,0 10.1,0 10.7,-.5 11.7,-.6', '2,1.4 7.8,1.4 7.8,3.9 11.4,4.2', '-2,-1.4 -5.8,-1.4 -6.2,-4.9 -11,-5.1', '-2,0 -9.6,0 -9.8,-.7 -11.2,-.6', '-2,1.4 -7.2,1.4 -7.6,4 -10.5,3.8', '-1.4,2 -1.4,5 -6.5,4.7 -6.4,9.3', '0,2 0,6.8 -.3,7.5 -.9,9', '1.4,2 1.4,5.8 5.6,5.8 5.3,9.7'];
+const cables = routes.map((str) => {
+  const q = str.split(' ').map((x) => x.split(',').map(Number)), line = [q[0]];
+  const toward = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), f = Math.min(.6, d / 2) / d; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+  for (let i = 1; i < q.length - 1; i++) { const A = toward(q[i], q[i - 1]), B = toward(q[i], q[i + 1]); for (let j = 0; j <= 8; j++) { const t = j / 8, u = 1 - t; line.push([0, 1].map((c) => u * u * A[c] + 2 * u * t * q[i][c] + t * t * B[c])); } }
+  line.push(q[q.length - 1]);
+  const pts = [q[0]], a = [0];
+  for (let i = 1; i < line.length; i++) { const s = line[i - 1], e = line[i], l = Math.hypot(e[0] - s[0], e[1] - s[1]), n = Math.ceil(l / .1); for (let j = 1; j <= n; j++) { pts.push([s[0] + (e[0] - s[0]) * j / n, s[1] + (e[1] - s[1]) * j / n]); a.push(a[a.length - 1] + l / n); } }
+  const E0 = pts[pts.length - 1], E1 = pts[pts.length - 2], dl = Math.hypot(E0[0] - E1[0], E0[1] - E1[1]) || 1, dir = [(E0[0] - E1[0]) / dl, (E0[1] - E1[1]) / dl];
+  for (let e = 1; e <= 9; e++) { pts.push([E0[0] + dir[0] * e * .1, E0[1] + dir[1] * e * .1]); a.push(a[a.length - 1] + .1); }
+  const tube = grid(pts.length - 1, 16, (i, j) => { const b = pts[Math.max(0, i - 1)], d = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(d[0] - b[0], d[1] - b[1]) || 1, g = j / 16 * 2 * Math.PI, m = (1 + a[i]) * Math.cos(g) / l; return [pts[i][0], .16, pts[i][1], -(d[1] - b[1]) * m, Math.sin(g) * (1 + a[i]), (d[0] - b[0]) * m]; });
+  return { pts, a, len: a[a.length - 1], tube, end: E0, dir };
+});
+const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const buildCloud = () => {
+  const C = this.cfg, h = .22, O = [-18, -4.2, -15.4], nx = 165, ny = 40, nz = 147, sx = nx, sz = nx * ny, KS = C.soft;
+  const F = new Float32Array(sz * nz), D = new Float32Array(sz * nz).fill(1), hd = new Float32Array(nx * nz).fill(9), ed = new Float32Array(nx * nz).fill(9);
+  const lo = (c, r, o) => Math.max(0, Math.ceil((c - r - o) / h)), hi = (c, r, o, n) => Math.min(n - 1, Math.floor((c + r - o) / h));
+  const ball = (x, y, z, r) => { const cut = 5 * KS, R = r + cut; for (let k = lo(z, R, O[2]); k <= hi(z, R, O[2], nz); k++) for (let j = lo(y, R, O[1]); j <= hi(y, R, O[1], ny); j++) for (let i = lo(x, R, O[0]); i <= hi(x, R, O[0], nx); i++) { const u = O[0] + i * h - x, w = O[2] + k * h - z, q = O[1] + j * h - y, d = Math.sqrt(u * u + q * q + w * w) - r; if (d < cut) F[k * sz + j * sx + i] += Math.exp(-d / KS); } };
+  let seed = (C.seed * 7919) % 2147483647 || 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const near = (arr, x, z, R) => { for (let k = lo(z, R, O[2]); k <= hi(z, R, O[2], nz); k++) for (let i = lo(x, R, O[0]); i <= hi(x, R, O[0], nx); i++) arr[k * nx + i] = Math.min(arr[k * nx + i], Math.hypot(O[0] + i * h - x, O[2] + k * h - z)); };
+  cables.forEach((c) => { c.pts.forEach((p) => near(hd, p[0], p[1], 5)); near(ed, c.end[0], c.end[1], 1.7); });
+  const hdAt = (x, z) => { const i = Math.max(0, Math.min(nx - 1, Math.round((x - O[0]) / h))), k = Math.max(0, Math.min(nz - 1, Math.round((z - O[2]) / h))); return Math.min(hd[k * nx + i], Math.max(0, Math.hypot(Math.max(Math.abs(x) - 1.5, 0), Math.max(Math.abs(z) - 1.5, 0)) - .5)); };
+  const fill = (step, reach, y, dy, r, dr) => { for (let x = -14.6; x <= 14.6; x += step) for (let z = -9; z <= 12.4; z += step) { const px = x + (rnd() - .5) * step * .8, pz = z + (rnd() - .5) * step * .8, d = hdAt(px, pz); if (d < reach) ball(px, y + rnd() * dy - d * .12, pz, (r + rnd() * dr) * (1 - d / (reach * 2.2))); } };
+  fill(1.5, C.margin, -.7, .5 * C.bump, 1.45 * C.puff, .6 * C.puff);
+  fill(2.4, C.margin * .8, -2 * (.6 + .4 * C.thick), .4, (.6 + .8 * C.thick) * C.puff, .5);
+  cables.forEach((c) => { const [ex, ez] = c.end, [dx, dz] = c.dir, r = C.puff; ball(ex + dx * .5, -.55, ez + dz * .5, 1.05 * r); ball(ex - dz * .8 + dx * .1, -.7, ez + dx * .8 + dz * .1, .85 * r); ball(ex + dz * .8 + dx * .1, -.7, ez - dx * .8 + dz * .1, .85 * r); });
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = k * sz + j * sx + i; if (!F[c]) continue; const cd = Math.max(0, Math.hypot(Math.max(Math.abs(O[0] + i * h) - 1.5, 0), Math.max(Math.abs(O[2] + k * h) - 1.5, 0)) - .5); const d = -KS * Math.log(F[c]), fl = Math.min(C.uLevel + C.uWall * sm(.1, C.uWidth, hd[k * nx + i]), .22 + 2 * sm(0, 1, cd)) + 2.5 * (1 - sm(.2, 1.4, ed[k * nx + i])), f = O[1] + j * h - fl; D[c] = Math.max(d, f) + C.uSoft * Math.log(1 + Math.exp(-Math.abs(d - f) / C.uSoft)); }
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (i === 0 || j === 0 || k === 0 || i === nx - 1 || j === ny - 1 || k === nz - 1) D[k * sz + j * sx + i] = 1;
+  const V = [], ix = [], id = new Int32Array(sz * nz).fill(-1), co = [0, 1, sx, sx + 1, sz, sz + 1, sz + sx, sz + sx + 1], v = new Array(8);
+  const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  const at = (p, a, n) => Math.max(0, Math.min(n - 1, Math.round((p - O[a]) / h)));
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const c = k * sz + j * sx + i; let neg = 0;
+    for (let q = 0; q < 8; q++) { v[q] = D[c + co[q]]; if (v[q] < 0) neg++; }
+    if (!neg || neg === 8) continue;
+    let X = 0, Y = 0, Z = 0, n = 0, gx = 0, gy = 0, gz = 0;
+    for (const [a, b] of E) if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); X += (a & 1) + ((b & 1) - (a & 1)) * t; Y += (a >> 1 & 1) + ((b >> 1 & 1) - (a >> 1 & 1)) * t; Z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; n++; }
+    for (let q = 0; q < 8; q++) { gx += q & 1 ? v[q] : -v[q]; gy += q & 2 ? v[q] : -v[q]; gz += q & 4 ? v[q] : -v[q]; }
+    const g = Math.hypot(gx, gy, gz) || 1; gx /= g; gy /= g; gz /= g;
+    const px = O[0] + (i + X / n) * h, py = O[1] + (j + Y / n) * h, pz = O[2] + (k + Z / n) * h;
+    const open = D[at(pz + gz * .6, 2, nz) * sz + at(py + gy * .6, 1, ny) * sx + at(px + gx * .6, 0, nx)];
+    id[c] = V.length / 8; V.push(px, py, pz, gx, gy, gz, open, hd[k * nx + i]);
+  }
+  const quad = (c, a, b) => { const p = id[c], q = id[c - a], r = id[c - b], s2 = id[c - a - b]; if (p >= 0 && q >= 0 && r >= 0 && s2 >= 0) ix.push(p, q, s2, p, s2, r); };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const c = k * sz + j * sx + i, in0 = D[c] < 0; if ((D[c + 1] < 0) !== in0) quad(c, sx, sz); if ((D[c + sx] < 0) !== in0) quad(c, 1, sz); if ((D[c + sz] < 0) !== in0) quad(c, 1, sx); }
+  return mesh(V, ix, true);
+};
+let cloud = buildCloud(); this.rebuild = () => { cloud = buildCloud(); };
+
+    const sg = (x) => Math.abs(x) < 1e-6 ? 0 : Math.sign(x);
+    const chip = grid(18, 28, (i, j) => { const a = i / 18 * Math.PI, b = j / 28 * 2 * Math.PI, n = [Math.sin(a) * Math.sin(b), Math.cos(a), Math.sin(a) * Math.cos(b)]; return [sg(n[0]) * 1.5 + n[0] * .5, .42 + sg(n[1]) * .26 + n[1] * .05, sg(n[2]) * 1.5 + n[2] * .5, ...n]; });
+    const die = mesh([-1,0,-1,0,1,0, 1,0,-1,0,1,0, -1,0,1,0,1,0, 1,0,1,0,1,0], [0,2,1,1,2,3]);
+    const LOGO = 'M889.379 275.679V716.053L508.131 936.24L126.883 716.053V275.679L508.131 55.4912L889.379 275.679ZM466.087 102.721L628.176 196.394C628.624 196.653 629.045 196.942 629.437 197.257C635.199 191.992 642.866 188.78 651.283 188.78C669.187 188.78 683.701 203.309 683.701 221.23C683.701 239.152 669.187 253.68 651.283 253.68C633.379 253.68 618.865 239.152 618.865 221.23C618.865 218.843 619.125 216.517 619.613 214.276C619.147 214.095 618.688 213.875 618.241 213.617L449.882 116.321C448.715 115.647 447.737 114.771 446.966 113.764L404.182 138.474L566.291 232.158C566.739 232.417 567.159 232.706 567.551 233.021C573.314 227.756 580.982 224.545 589.398 224.545C607.302 224.545 621.816 239.073 621.816 256.994C621.816 274.915 607.302 289.443 589.398 289.443C571.494 289.443 556.979 274.915 556.979 256.994C556.98 254.607 557.239 252.281 557.728 250.041C557.261 249.859 556.803 249.64 556.356 249.382L387.997 152.086C386.824 151.408 385.842 150.526 385.068 149.512L146.752 287.15V335.862L308.812 242.207C309.259 241.949 309.718 241.729 310.185 241.547C309.696 239.307 309.437 236.981 309.437 234.594C309.437 216.673 323.95 202.145 341.854 202.145C359.758 202.145 374.272 216.673 374.272 234.594C374.272 252.515 359.759 267.043 341.854 267.043C333.438 267.043 325.771 263.832 320.008 258.567C319.616 258.882 319.195 259.172 318.747 259.431L150.388 356.727C149.232 357.394 147.997 357.802 146.752 357.97V407.391L308.812 313.734C309.259 313.476 309.718 313.257 310.185 313.075C309.696 310.835 309.437 308.509 309.437 306.122C309.437 288.201 323.95 273.673 341.854 273.673C359.759 273.673 374.272 288.201 374.272 306.122C374.272 324.043 359.758 338.571 341.854 338.571C333.438 338.571 325.771 335.36 320.008 330.096C319.616 330.41 319.195 330.7 318.747 330.959L150.388 428.255C149.232 428.923 147.997 429.33 146.752 429.498V704.578L188.768 728.844V541.956C188.768 541.44 188.807 540.933 188.883 540.438C175.78 536.274 166.284 524.001 166.284 509.507C166.284 491.586 180.799 477.058 198.703 477.058C216.607 477.058 231.121 491.586 231.121 509.507C231.121 524.002 221.625 536.275 208.521 540.438C208.597 540.933 208.637 541.44 208.637 541.956V736.548C208.637 737.75 208.423 738.903 208.032 739.97L250.654 764.585V577.721C250.654 577.205 250.693 576.698 250.769 576.203C237.665 572.039 228.171 559.765 228.171 545.271C228.171 527.349 242.685 512.821 260.589 512.821C278.493 512.821 293.007 527.349 293.007 545.271C293.007 559.765 283.512 572.039 270.408 576.203C270.484 576.698 270.523 577.205 270.523 577.721V772.312C270.523 773.508 270.312 774.654 269.926 775.716L508.131 913.289L549.692 889.285L388.087 795.893C387.638 795.633 387.217 795.343 386.825 795.028C381.062 800.293 373.396 803.506 364.979 803.506C347.074 803.506 332.561 788.977 332.561 771.056C332.561 753.135 347.075 738.607 364.979 738.606C382.882 738.606 397.396 753.135 397.396 771.056C397.396 773.442 397.136 775.768 396.647 778.008C397.115 778.19 397.574 778.41 398.021 778.669L566.381 875.965C567.397 876.552 568.269 877.294 568.987 878.141L611.597 853.532L449.972 760.129C449.523 759.87 449.103 759.58 448.711 759.266C442.948 764.53 435.281 767.741 426.864 767.741C408.96 767.741 394.446 753.213 394.446 735.292C394.446 717.371 408.96 702.843 426.864 702.843C444.768 702.843 459.282 717.371 459.282 735.292C459.282 737.679 459.022 740.005 458.533 742.245C459 742.427 459.459 742.646 459.906 742.904L628.266 840.201C629.288 840.792 630.166 841.538 630.887 842.392L869.51 704.578V656.423L707.449 750.08C707.002 750.338 706.543 750.557 706.076 750.739C706.565 752.979 706.825 755.306 706.825 757.692C706.825 775.614 692.311 790.141 674.407 790.142C656.503 790.142 641.988 775.614 641.988 757.692C641.988 739.771 656.503 725.243 674.407 725.243C682.824 725.243 690.49 728.454 696.253 733.719C696.645 733.404 697.066 733.115 697.515 732.855L865.874 635.56C867.03 634.892 868.264 634.484 869.51 634.315V584.896L707.449 678.552C707.002 678.81 706.543 679.03 706.076 679.212C706.565 681.452 706.825 683.778 706.825 686.164C706.825 704.085 692.311 718.613 674.407 718.613C656.503 718.613 641.988 704.085 641.988 686.164C641.988 668.243 656.503 653.715 674.407 653.715C682.824 653.715 690.491 656.926 696.254 662.19C696.646 661.876 697.066 661.587 697.515 661.328L865.874 564.031C867.03 563.363 868.264 562.956 869.51 562.788V287.15L827.494 262.884V450.33C827.494 450.846 827.454 451.352 827.379 451.847C840.483 456.011 849.977 468.284 849.978 482.779C849.978 500.701 835.464 515.229 817.56 515.229C799.656 515.229 785.142 500.701 785.142 482.779C785.142 468.285 794.636 456.011 807.739 451.847C807.664 451.352 807.625 450.846 807.625 450.33V255.738C807.625 254.363 807.903 253.053 808.407 251.861L765.608 227.143V414.566C765.608 415.082 765.569 415.588 765.493 416.082C778.597 420.246 788.092 432.521 788.092 447.016C788.092 464.937 773.578 479.465 755.674 479.465C737.77 479.465 723.256 464.937 723.256 447.016C723.256 432.521 732.75 420.246 745.854 416.082C745.778 415.588 745.739 415.082 745.739 414.566V219.974C745.739 218.606 746.015 217.302 746.515 216.116L508.131 78.4395L466.087 102.721ZM364.979 758.495C358.048 758.495 352.43 764.119 352.43 771.056C352.43 777.993 358.048 783.617 364.979 783.617C371.909 783.617 377.527 777.993 377.527 771.056C377.527 764.119 371.909 758.495 364.979 758.495ZM674.407 745.131C667.477 745.131 661.858 750.755 661.858 757.692C661.858 764.63 667.477 770.253 674.407 770.253C681.338 770.253 686.956 764.63 686.956 757.692C686.956 750.755 681.338 745.131 674.407 745.131ZM426.864 722.73C419.934 722.731 414.315 728.355 414.315 735.292C414.316 742.229 419.934 747.852 426.864 747.853C433.795 747.853 439.413 742.229 439.413 735.292C439.413 728.355 433.795 722.73 426.864 722.73ZM674.407 673.604C667.477 673.604 661.859 679.227 661.858 686.164C661.858 693.101 667.477 698.726 674.407 698.726C681.338 698.725 686.956 693.101 686.956 686.164C686.956 679.227 681.338 673.604 674.407 673.604ZM508.132 308.217C612.016 308.217 696.23 392.513 696.23 496.497C696.23 600.481 612.016 684.778 508.132 684.778C404.247 684.778 320.032 600.482 320.032 496.497C320.032 392.513 404.248 308.217 508.132 308.217ZM508.132 328.091C415.213 328.091 339.887 403.489 339.887 496.497C339.887 589.505 415.213 664.904 508.132 664.904C601.05 664.904 676.376 589.505 676.376 496.497C676.376 403.489 601.05 328.091 508.132 328.091ZM260.589 532.71C253.658 532.71 248.04 538.333 248.04 545.271C248.04 552.208 253.658 557.832 260.589 557.832C267.519 557.832 273.138 552.208 273.138 545.271C273.138 538.333 267.519 532.71 260.589 532.71ZM198.703 496.945C191.773 496.945 186.153 502.57 186.153 509.507C186.153 516.444 191.773 522.067 198.703 522.067C205.633 522.067 211.252 516.444 211.252 509.507C211.252 502.57 205.634 496.946 198.703 496.945ZM817.56 470.219C810.629 470.219 805.011 475.842 805.011 482.779C805.011 489.717 810.629 495.341 817.56 495.341C824.49 495.341 830.108 489.717 830.108 482.779C830.108 475.842 824.49 470.219 817.56 470.219ZM755.674 434.454C748.743 434.454 743.125 440.078 743.125 447.016C743.125 453.953 748.743 459.576 755.674 459.576C762.604 459.576 768.222 453.953 768.223 447.016C768.223 440.078 762.604 434.454 755.674 434.454ZM341.854 293.561C334.924 293.561 329.306 299.185 329.306 306.122C329.306 313.059 334.924 318.683 341.854 318.683C348.785 318.683 354.403 313.059 354.403 306.122C354.403 299.185 348.785 293.561 341.854 293.561ZM589.398 244.434C582.468 244.434 576.849 250.057 576.849 256.994C576.849 263.931 582.468 269.556 589.398 269.556C596.329 269.555 601.947 263.931 601.947 256.994C601.947 250.057 596.329 244.434 589.398 244.434ZM341.854 222.033C334.924 222.033 329.306 227.657 329.306 234.594C329.306 241.531 334.924 247.155 341.854 247.155C348.785 247.155 354.403 241.531 354.403 234.594C354.403 227.657 348.785 222.033 341.854 222.033ZM651.283 208.669C644.353 208.669 638.734 214.293 638.734 221.23C638.735 228.168 644.353 233.791 651.283 233.791C658.214 233.791 663.832 228.168 663.832 221.23C663.832 214.293 658.214 208.669 651.283 208.669Z';
+    const t2 = document.createElement('canvas'); t2.width = t2.height = 1024;
+    const x2 = t2.getContext('2d'); x2.fillStyle = '#000'; x2.fillRect(0, 0, 1024, 1024);
+    x2.fillStyle = '#fff'; x2.translate(512, 512); x2.scale(.95, .95); x2.translate(-508, -495.5); x2.fill(new Path2D(LOGO));
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, t2); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const aq = gl.getAttribLocation(P, 'aq'), ICONS = ['Next.js', 'TypeScript', 'کدآرا', 'React', 'Vue', 'CSS', 'GraphQL', 'Git', 'Docker', 'Node.js', 'Python', 'Tailwind'];
+    this.wt = 0; this.liqT = 0; this.burst = this.bt0 || 0;
+    const draw = (M, k, off, s) => { gl.bindBuffer(gl.ARRAY_BUFFER, M.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, M.e); const st = M.q ? 32 : 24; gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, st, 0); gl.vertexAttribPointer(an, 3, gl.FLOAT, false, st, 12); if (M.q) { gl.enableVertexAttribArray(aq); gl.vertexAttribPointer(aq, 2, gl.FLOAT, false, 32, 24); } else gl.disableVertexAttribArray(aq); gl.uniform1f(U.k, k); gl.uniform3fv(U.o, off); gl.uniform3fv(U.s, s); gl.drawElements(gl.TRIANGLES, M.c, gl.UNSIGNED_INT, 0); };
+    const keys = [[0, 3.1416, 1.5705, 9.4], [.19, 2.5, .72, 22], [.42, 3.75, .7, 21], [.62, 2.9, .85, 22], [.82, 3.4, .6, 25], [1, 3.1416, .46, 29]];
+    const WORDS = [['Docker'], ['Next.js'], ['Python', 'کدآرا'], ['Tailwind'], ['Vue'], ['Git', 'CSS'], ['TypeScript', 'React'], ['Node.js'], ['GraphQL']];
+    let cam = null, last = 0, clock = 0;
+    const frame = (time) => {
+      this.raf = requestAnimationFrame(frame);
+      const W = cv.clientWidth, H2 = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      if (!W || !H2) return;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H2 * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H2 * dpr); }
+      const asp = W / H2, dt = Math.max(0, Math.min(.05, (time - last) / 1000)); last = time; clock += dt;
+      let want;
+      if (this.props.site) {
+        const p = this.props.progress ? this.props.progress() : 0;
+        let i = 0; while (i < keys.length - 2 && p > keys[i + 1][0]) i++;
+        const a = keys[i], b = keys[i + 1], t = sm(a[0], b[0], p);
+        want = [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * t);
+        if (asp < 1.6) want[2] *= 1.6 / Math.max(asp, .6);
+        want.push(asp > 1 ? -.275 * asp * .728 * 9.4 * Math.max(0, 1 - p / .19) : 0, 0);
+      } else {
+        this.goal.yaw += [0, .15, .6][this.state.speed] * dt;
+        const g = this.goal; want = [g.yaw, g.pit, g.dist, g.tx, g.tz];
+      }
+      cam = cam ? cam.map((c, j) => c + (want[j] - c) * .12) : want;
+      const [yaw, pit, dist, tx, tz] = cam, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pit), cp = Math.cos(pit);
+      const B = [cp * sy, sp, cp * cy], eye = [tx + B[0] * dist, B[1] * dist, tz + B[2] * dist];
+      const view = [[cy, 0, -sy], [-sp * sy, cp, -sp * cy], B].map((u) => [...u, -(u[0] * eye[0] + u[1] * eye[1] + u[2] * eye[2])]);
+      const f = 1 / Math.tan(this.props.fov || (this.props.site ? .349 : .271)), near = .5, far = 140;
+      const proj = [view[0].map((c) => c * f / asp), view[1].map((c) => c * f), view[2].map((c, j) => c * (far + near) / (near - far) + (j === 3 ? 2 * far * near / (near - far) : 0)), view[2].map((c) => -c)];
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(U.m, false, [0, 1, 2, 3].flatMap((col) => proj.map((row) => row[col])));
+      const Cf = this.cfg, az = Cf.az * Math.PI / 180, el = Cf.el * Math.PI / 180, lc = Cf.lit, sd = Cf.sh, tn = Cf.tint;
+      this.wt += dt * Cf.ws; this.liqT += dt * Cf.liq; this.burst *= Math.exp(-dt / Cf.btd);
+      gl.uniform3fv(U.eye, eye);
+      gl.uniform3f(U.uL, Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
+      gl.uniform3f(U.uLit, lc, lc, lc * 1.04);
+      gl.uniform3f(U.uSh, lc * (1 - sd * (1 + .1 * tn)), lc * (1 - sd * (1 + .15 * tn)), lc * 1.04 * (1 - sd * (1 - .4 * tn)));
+      gl.uniform3f(U.uDeep, lc * (1 - sd * 2.3), lc * (1 - sd * 2.4), lc * 1.04 * (1 - sd * 1.8));
+      gl.uniform1f(U.uAO, Cf.ao); gl.uniform1f(U.uCT, Cf.ct); gl.uniform1f(U.uRf, Cf.refl); gl.uniform1f(U.tm, this.liqT); gl.uniform2f(U.uLq, Cf.lqk, Cf.lqg); gl.uniform1f(U.uBurst, this.burst * Cf.bst); gl.uniform1f(U.uRay, Cf.bry);
+      gl.uniform3f(U.uB, Cf.wr, Cf.wb, Cf.wl);
+      draw(cloud, 0, [0, 0, 0], [1, 1, 1]);
+      const els = this.lbox ? this.lbox.querySelectorAll('.cl') : [];
+      cables.forEach((c, n) => {
+        const u = this.wt + n * 4.7, span = c.len + 3, pos = this.state.off ? -99 : c.len - 1 - (u % span);
+        if (!this.state.off && pos < .5 && c.fc !== Math.floor(u / span)) { c.fc = Math.floor(u / span); this.burst = Math.min(1.5, this.burst + .85); }
+        gl.uniform2f(U.w, pos, c.len); draw(c.tube, 1, [0, 0, 0], [1, 1, 1]);
+        const el2 = els[n]; if (!el2) return;
+        const word = WORDS[n][Math.floor(u / span) % WORDS[n].length];
+        if (el2.dataset.w !== word) { el2.dataset.w = word; el2.querySelector('b').textContent = word; el2.querySelector('use').setAttribute('href', '#i' + ICONS.indexOf(word)); }
+        let i = 0; while (i < c.a.length - 1 && c.a[i] < pos) i++;
+        const at = [c.pts[i][0], .5, c.pts[i][1]], q = proj.map((r) => r[0] * at[0] + r[1] * at[1] + r[2] * at[2] + r[3]);
+        let t0 = 0, t1 = .99;
+        [[-2, 2], [0, .8], [-2, 2]].forEach(([a, b], k) => { const d = at[k] - eye[k] || 1e-6, x = (a - eye[k]) / d, y = (b - eye[k]) / d; t0 = Math.max(t0, Math.min(x, y)); t1 = Math.min(t1, Math.max(x, y)); });
+        el2.style.display = q[3] > 1 ? '' : 'none';
+        el2.style.opacity = Math.max(0, Math.min(1, pos, c.len - 1 - pos)) * (t0 < t1 ? .15 : 1);
+        el2.style.fontSize = Math.max(9, Math.min(30, .56 * H2 / q[3])) + 'px';
+        el2.style.transform = `translate(${(q[0] / q[3] * .5 + .5) * W}px,${(.5 - q[1] / q[3] * .5) * H2 - (Cf.wr + Cf.wb) * f * H2 / 2 / q[3] - 8}px) translate(-50%,-100%)`;
+      });
+      draw(chip, 2, [0, .32, 0], [1, .44, 1]);
+      draw(chip, 4, [0, .497, 0], [.56, .5, .56]);
+      draw(die, 3, [0, .865, 0], [1.02, 1, 1.02]);
+    };
+    frame(0);
+  }
+}
+
+const q=new URLSearchParams(location.search),root=document.getElementById('root'),cv=document.getElementById('cv'),lb=document.getElementById('lb');
+const c=new Component(); if(q.get('site')) c.props={site:true,progress:()=>+q.get('p')||0};
+c.canvas=cv; c.lbox=lb;
+if(q.get('fov')) c.props.fov=+q.get('fov');
+if(q.get('goal')){const g=q.get('goal').split(',').map(Number);c.goal={yaw:g[0],pit:g[1],dist:g[2],tx:g[3]||0,tz:g[4]||0}}
+if(q.get('cfg')){Object.assign(c.cfg,JSON.parse(q.get('cfg')));c.state.cfg={...c.cfg}}
+if(q.get('burst')){c.bt0=+q.get('burst');c.cfg.btd=1e6}
+const ui=document.getElementById('ui'),bar=document.getElementById('bar'),inputs={};
+[['still','still'],['spin','spin'],['fast','fast'],['low','low'],['graze','graze'],['tq','3/4 (reference view)'],['under','under'],['words','no words']].forEach(([a,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.a=a;b.onclick=()=>c.act({currentTarget:b});bar.appendChild(b)});
+c.ROWS.forEach(r=>{if(r.length===1){const h=document.createElement('h4');h.textContent=r[0];ui.appendChild(h);return}
+ const l=document.createElement('label'),v=document.createElement('b'),i=document.createElement('input');l.innerHTML='<span style="display:flex;justify-content:space-between"><span>'+r[1]+'</span></span>';l.firstChild.appendChild(v);
+ i.type='range';i.min=r[2];i.max=r[3];i.step=r[4];i.value=c.cfg[r[0]];v.textContent=c.cfg[r[0]];i.oninput=()=>{v.textContent=i.value;c.setCfg(r[0],+i.value,r[5])};inputs[r[0]]=[i,v];l.appendChild(i);ui.appendChild(l)});
+const rb=document.createElement('button');rb.textContent='Reset all';rb.onclick=()=>{c.reset();for(const k in inputs){inputs[k][0].value=c.cfg[k];inputs[k][1].textContent=c.cfg[k]}};ui.appendChild(rb);
+const ta=document.createElement('textarea');ta.rows=4;ta.readOnly=true;ui.appendChild(ta);
+c.sync=()=>{const v=c.renderVals();root.style.background=v.bg==='transparent'?'#f6f7fb':v.bg;lb.style.visibility=v.words;ta.value=v.json;
+ ['pb:px','pf','pbd','ph'].forEach(k=>{const [n,u]=k.split(':');lb.style.setProperty('--'+n,c.cfg[n]+(u||''))})};c.sync();
+if(q.get('ui')==='0'){ui.style.display='none';bar.style.display='none'}
+cv.addEventListener('pointerdown',c.down);cv.addEventListener('pointermove',c.move);cv.addEventListener('pointerup',c.up);
+root.addEventListener('wheel',e=>{e.preventDefault();c.wheel(e)},{passive:false});root.addEventListener('keydown',c.key);
+c.scene();
+</script></body></html>
